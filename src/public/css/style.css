@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 * {
   margin: 0;
   padding: 0;
@@ -5,16 +7,23 @@
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #ffffff; /* Fondo blanco institucional */
+  font-family: 'Inter', Arial, sans-serif;
+  background: linear-gradient(135deg, #1a0533 0%, #2d1050 50%, #1a0533 100%);
+  min-height: 100vh;
+  color: #e8d5ff;
 }
 
 header {
-  background: #006633; /* Verde institucional */
-  color: #ffffff; /* Texto blanco */
-  padding: 7px;
+  background: rgba(106, 13, 173, 0.9);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  padding: 14px 20px;
   text-align: center;
-  font-weight: bold;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  border-bottom: 2px solid #9b59b6;
+  box-shadow: 0 2px 20px rgba(106, 13, 173, 0.5);
 }
 
 .button-container {
@@ -30,17 +39,20 @@ button:not(:disabled) {
 }
 
 .btn {
-  padding: 0.375rem 0.75rem;
+  padding: 0.5rem 1.2rem;
   font-size: 1rem;
+  font-family: 'Inter', Arial, sans-serif;
+  font-weight: 600;
   text-align: center;
   text-decoration: none;
   border: 1px solid transparent;
-  border-radius: 0.375rem;
+  border-radius: 8px;
   transition:
-    color 0.15s ease-in-out,
-    background-color 0.15s ease-in-out,
-    border-color 0.15s ease-in-out,
-    box-shadow 0.15s ease-in-out;
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.1s ease;
   color: var(--btn-color);
   background-color: var(--btn-bg);
 }
@@ -49,75 +61,75 @@ button:not(:disabled) {
   color: var(--btn-hover-color);
   background-color: var(--btn-hover-bg);
   border-color: var(--btn-hover-border-color);
-}
-
-.btn:focus {
-  color: var(--btn-hover-color);
-  background-color: var(--btn-hover-bg);
-  border-color: var(--btn-hover-border-color);
-  outline: 0;
-  box-shadow: 0 0 0 0.25rem rgba(var(--btn-focus-shadow-rgb), 0.5);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(155, 89, 182, 0.4);
 }
 
 .btn:active {
   color: var(--btn-active-color);
   background-color: var(--btn-active-bg);
   border-color: var(--btn-active-border-color);
+  transform: translateY(0);
 }
 
 .primary {
   --btn-color: #ffffff;
-  --btn-bg: #006633; /* Verde institucional */
-  --btn-border-color: #006633;
-  --btn-hover-color: #000000;
-  --btn-hover-bg: #ffd700; /* Amarillo institucional */
-  --btn-hover-border-color: #ffd700;
-  --btn-focus-shadow-rgb: 0, 102, 51; /* Verde institucional en sombra */
+  --btn-bg: #6a0dad;
+  --btn-border-color: #6a0dad;
+  --btn-hover-color: #ffffff;
+  --btn-hover-bg: #8e24aa;
+  --btn-hover-border-color: #8e24aa;
   --btn-active-color: #ffffff;
-  --btn-active-bg: #004422; /* Verde más oscuro */
-  --btn-active-border-color: #004422;
-  --btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
-  --btn-disabled-color: #ffffff;
-  --btn-disabled-bg: #cccccc; /* Gris para deshabilitado */
-  --btn-disabled-border-color: #cccccc;
+  --btn-active-bg: #4a0080;
+  --btn-active-border-color: #4a0080;
 }
 
 .secondary {
-  --btn-color: #000000;
-  --btn-bg: #ffd700; /* Amarillo institucional */
-  --btn-border-color: #ffd700;
+  --btn-color: #ffffff;
+  --btn-bg: #9b59b6;
+  --btn-border-color: #9b59b6;
   --btn-hover-color: #ffffff;
-  --btn-hover-bg: #006633; /* Verde institucional al hover */
-  --btn-hover-border-color: #006633;
-  --btn-focus-shadow-rgb: 255, 215, 0; /* Amarillo institucional en sombra */
+  --btn-hover-bg: #6a0dad;
+  --btn-hover-border-color: #6a0dad;
   --btn-active-color: #ffffff;
-  --btn-active-bg: #004422; /* Verde más oscuro */
-  --btn-active-border-color: #004422;
-  --btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
-  --btn-disabled-color: #ffffff;
-  --btn-disabled-bg: #cccccc;
-  --btn-disabled-border-color: #cccccc;
+  --btn-active-bg: #4a0080;
+  --btn-active-border-color: #4a0080;
 }
 
 .input-group {
   display: flex;
   flex-direction: column;
+  gap: 6px;
 }
 
 input {
-  border: 1px solid #006633; /* Verde institucional */
+  border: 1.5px solid #9b59b6;
   outline: none;
-  padding: 10px;
-  border-radius: 3px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #e8d5ff;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+  color: #b57bee88;
+}
+
+input:focus {
+  border-color: #b57bee;
+  box-shadow: 0 0 0 3px rgba(155, 89, 182, 0.25);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .card {
-  box-shadow:
-    0 0 4px 0 rgb(0 0 0 / 8%),
-    0 2px 4px 0 rgb(0 0 0 / 12%);
-  border-radius: 3px;
-  background: #ffffff; /* Fondo blanco institucional */
-  border: 1px solid #006633; /* Borde verde */
+  box-shadow: 0 8px 32px rgba(106, 13, 173, 0.4);
+  border-radius: 16px;
+  background: rgba(40, 10, 70, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(155, 89, 182, 0.4);
 }
 
 .image-container {
@@ -129,6 +141,6 @@ input {
 .image-container img {
   display: inline-block;
   width: 100%;
-  border: 2px solid #ffd700; /* Marco amarillo institucional */
-  border-radius: 4px;
+  border: 2px solid #9b59b6;
+  border-radius: 50%;
 }

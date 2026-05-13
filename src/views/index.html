@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,12 +9,13 @@
   </head>
   <body>
     <header>
-      <h1>ESPEChat</h1>
+      ✦ ESPEChat
     </header>
     <main>
       <div id="all-messages"></div>
+      <div id="typing" class="typing-indicator"></div>
       <div class="send-message">
-        <input type="text" id="message" />
+        <input type="text" id="message" placeholder="Escribe un mensaje..." autocomplete="off" />
         <button id="send-message" class="btn secondary">Enviar</button>
       </div>
     </main>

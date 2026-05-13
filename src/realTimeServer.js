@@ -12,5 +12,13 @@ module.exports = (httpServer) => {
         date: new Date().toLocaleTimeString(),
       });
     });
+
+    socket.on("typing", (data) => {
+      socket.broadcast.emit("typing", data);
+    });
+
+    socket.on("stopTyping", (data) => {
+      socket.broadcast.emit("stopTyping", data);
+    });
   });
 };
