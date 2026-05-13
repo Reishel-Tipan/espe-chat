@@ -17,11 +17,15 @@ function sendMessage() {
   messageInput.value = "";
 }
 
+const avatarStyles = ["adventurer", "avataaars", "big-ears", "croodles", "fun-emoji", "lorelei", "micah", "notionists", "open-peeps", "personas"];
+
 socket.on("message", ({ user, message, date }) => {
-  const initial = user.charAt(0).toUpperCase();
+  const style = avatarStyles[Math.floor(Math.random() * avatarStyles.length)];
+  const seed = Math.floor(Math.random() * 1000);
+  const avatarUrl = `https://api.dicebear.com/7.x/${style}/svg?seed=${seed}`;
   const msg = document.createRange().createContextualFragment(`
     <div class="message">
-      <div class="avatar">${initial}</div>
+      <div class="avatar"><img src="${avatarUrl}" alt="avatar" /></div>
       <div class="message-body">
         <div class="user-info">
           <span class="username">${user}</span>
